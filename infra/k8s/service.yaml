@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gallant-minsky-d08b3ab2e7-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: gallant-minsky-d08b3ab2e7
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

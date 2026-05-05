@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: gallant-minsky-d08b3ab2e7-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-c270f5-coll-88e4eb43a83446d38eca065820a98b8e/ # e.g. /infallible-naveen-... gallant-minsky-d08b3ab2e7/
+  scaleTargetRef:
+    name: gallant-minsky-d08b3ab2e7-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: gallant-minsky-d08b3ab2e7-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
